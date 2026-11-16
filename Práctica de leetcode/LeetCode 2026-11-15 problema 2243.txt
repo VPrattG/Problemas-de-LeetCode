@@ -1,0 +1,26 @@
+public class Solution {
+    public string DigitSum(string s, int k) {
+        while (s.Length > k) {
+            string temp = "";
+            
+            int n = s.Length;
+            // Sumando k permite evitar dividir s en grupos y utilizar más espacio
+            for (int i = 0; i < n; i += k) {
+                int value = 0;
+
+                // j = i permite indicar el inicio del nuevo grupo
+                // Math.Min ayuda cuando el último grupo es menor a k para evitar errores
+                // de índice fuera de rango
+                for (int j = i; j < Math.Min(i + k, n); j++) {
+                    value += s[j] - '0';
+                }
+
+                temp += value.ToString();
+            }
+
+            s = temp;
+        }
+
+        return s;
+    }
+}
