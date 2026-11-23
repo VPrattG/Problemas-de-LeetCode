@@ -1,0 +1,27 @@
+public class ProductOfNumbers {
+
+    private List<int> prefixProduct = new List<int>();
+    private int size = 0;
+
+    public ProductOfNumbers() {
+        prefixProduct.Add(1);
+        size = 0;
+    }
+    
+    public void Add(int num) {
+        if (num == 0) {
+            prefixProduct = new List<int>();
+            prefixProduct.Add(1);
+            size = 0;
+        } else {
+            prefixProduct.Add(prefixProduct[size] * num);
+            size++;
+        }
+    }
+    
+    public int GetProduct(int k) {
+        if (k > size) return 0;
+
+        return prefixProduct[size] / prefixProduct[size - k];
+    }
+}
