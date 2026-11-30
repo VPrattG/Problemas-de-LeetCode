@@ -1,0 +1,32 @@
+public class Cashier {
+    private int luckyCustomer;
+    private int customerCount;
+    private int discountValue;
+    private Dictionary<int, int> price;
+
+    public Cashier(int n, int discount, int[] products, int[] prices) {
+        this.luckyCustomer = n;
+        this.customerCount = 0;
+        this.discountValue = discount;
+        this.price = new Dictionary<int, int>();
+
+        for (int i = 0; i < products.Length; i++) {
+            price[products[i]] = prices[i];
+        }
+    }
+    
+    public double GetBill(int[] product, int[] amount) {
+        customerCount++;
+        double bill = 0.0;
+
+        for (int i = 0; i < product.Length; i++) {
+            bill += price[product[i]] * amount[i];
+        }
+
+        if (customerCount % luckyCustomer == 0) {
+            bill -= bill * (discountValue / 100.0);
+        }
+
+        return bill;
+    }
+}
