@@ -1,0 +1,19 @@
+public class Solution {
+    public int[] ArrayChange(int[] nums, int[][] operations) {
+        int n = nums.Length;
+        Dictionary<int, int> position = new Dictionary<int, int>();
+        for (int i = 0; i < n; i++) {
+            position[nums[i]] = i;
+        }
+
+        foreach (int[] operation in operations) {
+            int x = operation[0], y = operation[1];
+            int index = position[x];
+            nums[index] = y;
+            position.Remove(x);
+            position[y] = index;
+        }
+
+        return nums;
+    }
+}
